@@ -1,0 +1,28 @@
+<h1 class="text-center my-4 text-primary"><%= @flat.name %></h1>
+
+<div class="container">
+  <div class="row">
+    <div class="col-md-8 offset-md-2">
+      <!-- Flat Details -->
+      <div class="card shadow-lg mb-4">
+        <div class="card-body">
+          <h4 class="card-title text-center">Flat Details</h4>
+          <p><strong>Address:</strong> <%= @flat.address %></p>
+          <p><strong>Description:</strong> <%= @flat.description %></p>
+          <p><strong>Price per Night:</strong> $<%= @flat.price_per_night %></p>
+          <p><strong>Number of Guests:</strong> <%= @flat.number_of_guests %></p>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="d-flex justify-content-between mb-4">
+        <!-- Edit Button -->
+        <%= link_to 'Edit', edit_flat_path(@flat), class: 'btn btn-secondary btn-lg w-25 rounded shadow-sm transition-all' %>
+        <!-- Delete Button -->
+        <%= button_to "Delete", flat_path(@flat), method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-danger btn-lg w-20 rounded shadow-sm transition-all" %>
+        <!-- Back Button -->
+        <%= link_to 'Back to Flats', flats_path, class: 'btn btn-secondary btn-lg w-25 rounded shadow-sm transition-all' %>
+      </div>
+    </div>
+  </div>
+</div>
